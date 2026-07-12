@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #0b0b0f; color: #f5f2ed; font-family: Inter, Arial, sans-serif; }
+button, input, textarea { font: inherit; }
+button, a, input, textarea { outline-offset: 3px; }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #2ee6d6; }
+.display { font-family: Anton, Impact, sans-serif; letter-spacing: .025em; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.noise { background-image: radial-gradient(rgba(255,255,255,.08) .7px, transparent .7px); background-size: 5px 5px; }
+.grid-cell { min-height: 42px; transition: transform .15s ease, box-shadow .15s ease; }
+.grid-cell:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,.32); }
+.entry-card { scroll-margin-top: 1rem; }
