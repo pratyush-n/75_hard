@@ -78,7 +78,7 @@ flowchart LR
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/Pratyush-bit69/75_hard.git
+git clone https://github.com/pratyush-n/75_hard.git
 cd 75_hard
 npm install
 ```
@@ -153,7 +153,7 @@ npm run build    # Verify production Next.js build & TypeScript checks
 
 ## Deploy to Vercel
 
-1. Import `Pratyush-bit69/75_hard` in Vercel (**Add New → Project**) keeping the default Next.js preset.
+1. Import `pratyush-n/75_hard` in Vercel (**Add New → Project**) keeping the default Next.js preset.
 2. Add all four variables from `.env.example` under **Project Settings → Environment Variables**.
 3. Deploy — the public media bucket serves public URLs directly without signed-URL configuration.
 
