@@ -37,20 +37,20 @@ create policy "public can view entries" on public.entries for select using (true
 create policy "public can view media rows" on public.media for select using (true);
 
 create policy "admin writes entries" on public.entries for all to authenticated
-  using (auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid)
-  with check (auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid);
+  using (auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid)
+  with check (auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid);
 create policy "admin writes media rows" on public.media for all to authenticated
-  using (auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid)
-  with check (auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid);
+  using (auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid)
+  with check (auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid);
 
 -- The bucket is public for display, but only the owner may create, update, or delete objects.
 insert into storage.buckets (id, name, public) values ('media', 'media', true)
 on conflict (id) do update set public = true;
 create policy "public reads media files" on storage.objects for select using (bucket_id = 'media');
 create policy "admin uploads media files" on storage.objects for insert to authenticated
-  with check (bucket_id = 'media' and auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid);
+  with check (bucket_id = 'media' and auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid);
 create policy "admin updates media files" on storage.objects for update to authenticated
-  using (bucket_id = 'media' and auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid)
-  with check (bucket_id = 'media' and auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid);
+  using (bucket_id = 'media' and auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid)
+  with check (bucket_id = 'media' and auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid);
 create policy "admin deletes media files" on storage.objects for delete to authenticated
-  using (bucket_id = 'media' and auth.uid() = 'd385c48d-5099-4547-8f45-5b03481b2f63'::uuid);
+  using (bucket_id = 'media' and auth.uid() = 'REPLACE_WITH_ADMIN_USER_UUID'::uuid);
